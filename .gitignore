@@ -18,5 +18,5 @@ __pycache__/
 ehthumbs.db
 Thumbs.db
 
-# Output / Cleaned PDFs (Optional: bỏ comment nếu không muốn push file PDF nặng lên Git)
-# *.pdf
+# Output / Cleaned PDFs
+*.pdf

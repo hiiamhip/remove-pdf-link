@@ -1,17 +1,20 @@
 # Remove PDF Embedded Links
 
-Script Python tự động xóa các link nhúng (hyperlinks) khỏi file PDF, giữ lại link trên các trang được chỉ định (mặc định: trang 13, 14, 15).
+Script Python tự động quét từng trang file PDF:
+- Bỏ qua trang không có hyperlink (`next`).
+- Xóa các hyperlink phủ toàn trang (full-page link do Canva/Figma/PowerPoint tạo ra khi gắn link vào slide/nền).
+- Chỉ giữ lại các hyperlink được bọc chính xác vào text (REF, link tham khảo,...).
 
 ## 🚀 Hướng dẫn sử dụng
 
-### 1. Cài đặt thư viện (nếu chưa cài)
+### 1. Cài đặt thư viện
 ```bash
 pip install -r requirements.txt
 ```
 
 ### 2. Chạy script
 
-- **Chạy tự động (tạo file `_cleaned.pdf`):**
+- **Chạy tự động (tự tìm file PDF và tạo file `_cleaned.pdf`):**
   ```bash
   python3 remove_pdf_links.py
   ```
@@ -21,7 +24,8 @@ pip install -r requirements.txt
   python3 remove_pdf_links.py --inplace
   ```
 
-- **Tùy chỉnh file đầu vào / đầu ra / các trang cần giữ link:**
+- **Chỉ định file đầu vào / đầu ra:**
   ```bash
-  python3 remove_pdf_links.py -i "ten_file.pdf" -o "ten_file_moi.pdf" -k "13,14,15"
+  python3 remove_pdf_links.py -i "Content Plan - Xmas Box .pdf" -o "output.pdf"
   ```
+
